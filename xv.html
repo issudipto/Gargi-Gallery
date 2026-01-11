@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>GARGI MONDAL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Playfair+Display&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', 'Playfair Display', serif;
+            background: #0a001f;
+            color: #fff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 94, 87, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(242, 183, 5, 0.06) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Enhanced Particle Background */
+        #particles-js {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        header {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(to bottom, rgba(10,0,31,0.7), rgba(48,43,99,0.5));
+            backdrop-filter: blur(4px);
+            animation: headerPulse 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes headerPulse {
+            from { background-color: rgba(10,0,31,0.7); }
+            to   { background-color: rgba(48,43,99,0.6); }
+        }
+
+        .name-container {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        h1 {
+            font-size: 9vw;
+            font-weight: 900;
+            letter-spacing: 12px;
+            background: linear-gradient(90deg, #ff5e57, #feb47b, #ffd700, #ff5e57);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(255,94,87,0.5);
+            animation: elegantGlow 3s ease-in-out infinite alternate, subtleFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes elegantGlow {
+            from { text-shadow: 0 0 20px rgba(255,94,87,0.4), 0 0 40px rgba(255,215,0,0.3); filter: brightness(1); }
+            to { text-shadow: 0 0 50px rgba(255,94,87,0.7), 0 0 80px rgba(255,215,0,0.5); filter: brightness(1.2); }
+        }
+
+        @keyframes subtleFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.02); }
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            margin-top: 20px;
+            opacity: 0.85;
+            letter-spacing: 6px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.5);
+            animation: fadeInUp 2s ease-out 1s forwards, subtitleGlow 5s ease-in-out infinite alternate;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes subtitleGlow {
+            from { text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+            to   { text-shadow: 0 0 30px rgba(255,215,0,0.5); }
+        }
+
+        .gallery {
+            position: relative;
+            padding: 100px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+            max-width: 1600px;
+            margin: 0 auto;
+            z-index: 2;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            transform: translateY(100px) scale(0.92) rotate(0deg);
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            animation: itemFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes itemFloat {
+            0%,100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        .gallery-item.visible {
+            transform: translateY(0) scale(1) rotate(0deg);
+            opacity: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.4s ease, filter 0.8s ease, box-shadow 0.8s ease;
+            will-change: transform, filter;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.18) rotate(4deg) translateY(-5px);
+            filter: brightness(1.25) saturate(1.3) contrast(1.1);
+            box-shadow: 0 0 50px rgba(255,94,87,0.7);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,94,87,0.2), rgba(242,183,5,0.15), transparent);
+            opacity: 0;
+            transition: opacity 0.7s ease, transform 1s ease;
+            z-index: 1;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            animation: sparkle 2s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 0.4;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translate(0,0); }
+            50% { transform: translate(5px, -5px); }
+            100% { transform: translate(0,0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(10,0,31,0.7);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: #ccc;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        footer span {
+            color: #ff5e57;
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            h1 { font-size: 12vw; letter-spacing: 8px; }
+            .subtitle { font-size: 1.6rem; }
+            .gallery { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <header>
+        <div class="name-container">
+            <h1>GARGI MONDAL</h1>
+        </div>
+        <p class="subtitle">Studies in JTEC</p>
+    </header>
+
+    <section class="gallery">
+        <!-- 40 blank image placeholders - insert your online image URLs in src="" -->
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/598632965_2104845550334705_1309121000895260858_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEylIq7AQLwCRDTxiH_fDFp7R2ExtZj2R3tHYTG1mPZHeOqqx2b5nmgF4BHHFajLb0_leEOJTyuPXa6ggSDMs_v&_nc_ohc=E43pZ_HuLfMQ7kNvwH_qMaE&_nc_oc=Adn2QoT9a2chxudoYl-6h2phbHkuU2keWhfWkaAsMYZX2j5HTPaheSK_J8gB1I_cRY8&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=PE478X-62vnZrJ9klfCRXQ&oh=00_AfoVwQGzzIGACP5bGg2dLLDxOmxPK3X12_6almdQXDojyA&oe=6968C80A" alt="Image 1" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/600295075_2104845437001383_7480193619128283969_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFtb2Cn5A0YFrYUNOkFgEctXnIlKpX8jYdeciUqlfyNh3WBkwOp58CJIfZdRHcM2TO4aFyaSoxC4iXYwXQ1WJL4&_nc_ohc=TKy1YDH0-LEQ7kNvwE9NqwP&_nc_oc=AdnMhL5IBJGtQvWtTSeiXPCcaktvjfBbkee1Rc_rP7GPRkvmMrLDWXW16eB9Pv8tBzg&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=hyeA4QDboWOMRgEpz36Q_w&oh=00_Afp_XPFkgfUNMR9QGqLleULUx-KLD-8g7SOP31DaRQ-1CQ&oe=6968DC44" alt="Image 2" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/599497710_2104845287001398_4471187496338481782_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEWbAYRDhAqRjLnfUvaXT5-EALziAP0KAwQAvOIA_QoDCGNxgjD5yg6D2RT8ORTuO6BbKtm9H2MF5O-sKbBfOB7&_nc_ohc=_OwnLapoR_MQ7kNvwGKxpsT&_nc_oc=Adnv3cpKDuFqg1PrPG0qfWJNfmb5lvvfZDA-5b-W8dZidt4_QM5GaTs4nNu5SdZfhm8&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=w026Shj1bCFWJUi6yBR6CQ&oh=00_Afr5-APUB7J3-xkpua3lC1jx55ZE6-Bi7Bo-fSZ1ov9GLA&oe=6968E78C" alt="Image 3" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/587724392_2087632928722634_4830534272985789600_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=103&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeHsX3LNYDLa_rDaUSOALlqTahUVuaGQdNxqFRW5oZB03OUsP8xgWMHe8G4oGheCPSBotcFAc5crfSwQB-WLZV1E&_nc_ohc=ow381M67RMQQ7kNvwH94Ssj&_nc_oc=AdnIsBixjgtbK1g7r0IXCwEFEMhqhOoe7nS7g2xu9VDOZTSzGXJkGLMtbyp2ulukZBk&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=ltOcAOoqOCaCE2OjkM3mGA&oh=00_AfolSOR0Y6wpN_DpPoavzGgVFuwwhX7ipT4e2lXHgPd_KQ&oe=6968EC5E" alt="Image 4" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/542752148_2015824335903494_3592708590616130015_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFKw2fgS9ix1qQA1x3wuDLpZJqburtOY29kmpu6u05jbwz9IHzOpWkOV-ZgAHyc5hxXHjyyM4KUsGG2fPCtmqVN&_nc_ohc=DdwaIDypz28Q7kNvwF5jVPb&_nc_oc=Admk54QBUIPykNfZuIHW6eDPqPBvRD2Moy4knXz8Ua6ssr2rGM2yfPouIx8oVDz72Yc&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=1NNF4oCeiRuGjKNOk3NG5Q&oh=00_AfphQIddFkMt6L58dALKz5MqrvysEkbgxNC4PKqV0vsfFQ&oe=6968E9B9" alt="Image 5" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/540710174_2015833209235940_6715268519202338694_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEwP1QGJK9-_HDsO074z7wbtorlGkrBDC-2iuUaSsEML0Zl7MJm1k6gCISLzUp0I6tKUKG5GvF-8xmPw-n3NmFa&_nc_ohc=o2z-SqfcZW8Q7kNvwHlqyam&_nc_oc=AdnWKOXHdWTwP85V6EdOC2JMm-8YlR20tSEakJZTiahMEaslY_UnKUokNHlCSFOfd0U&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=CX-v4GZZFnafWaivH7X0Mg&oh=00_AfqCGzS01WTugSJE4uDyHLrLZqBM3IfUlvTmBK97Yc8j3w&oe=6968D6E9" alt="Image 6" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/529294923_1996263724526222_10846641054940338_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFf1so5Gy4VdJpsmitE6yrZ1pr3l4JSPFTWmveXglI8VKVv6xMyh2giMrR4dCVjmKjTCHGx1VNGA339Vrh7Hhcq&_nc_ohc=hONtqfcbRCEQ7kNvwEghtsg&_nc_oc=AdlkKZnqQzxzozmQ3gTrAS_8C7B9l4eiVraWTn7qh15Q4QHw-NQ644WioAxT_dtEm6c&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=geGFHbh7W4aA3g9n3L4S_w&oh=00_AfpMsJoCOMcKOnp3E0vfuuaLsYMv42CNI6NklI-Bdh-ZSg&oe=6968E0A6" alt="Image 7" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/492113008_1910201006465828_7436831679299148487_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeF4CPaIEKvI8-xi3sG0Ypkq5deYNyYt-x3l15g3Ji37Hbc54vwtMn4gOqUFD25sAb0d2HoqMdt4t5l1idp_009j&_nc_ohc=96pn_wyJKpwQ7kNvwH8UHlE&_nc_oc=Adn7TNbwDE5o1p7Z3G34l5JYYREhT3gevIcNSwdQW8G-4ZA4fOM37bsXa-hKnyETlNA&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=lSaXKF5szNGRNvYzZ68Lcw&oh=00_Afo35D6a_44pvHNBau1uaY4AMsZSntIFnDzFhDyB3qzBkA&oe=6968FC2B" alt="Image 8" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/484250026_1881536415998954_947326362781877708_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeEDGSuU636r1XixOX2gcMqmI2OCYKhVFmsjY4JgqFUWa_v98sZ2edOBI5xoIpVwBiLZg01bLrxoaX47D0wD_1AC&_nc_ohc=Xon09BRUaKQQ7kNvwHmwS2X&_nc_oc=Adkkr2c57Rs1qbPogcBb6fZz0z3dQS8tnV7eiENKszG__oSn-LbAZQR3E9UPEMkop3Y&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=o2Vu20PNK34ZSqL9CuzAMg&oh=00_AfomxqDJ6G4WW7OYt_rP19ZWWxsPNuqwYyQ85b9DX_nMUg&oe=6968F3F3" alt="Image 9" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/484068234_1880788836073712_6053670512532683812_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFkiPoAmvoXFa7i0HFgjlfWitEfDQQGpzuK0R8NBAanOz9w8M4ysceLiQYLK3n_cLZ6kvJbIzBeZiX0jLt8Mxff&_nc_ohc=ZGQ14EqQaGMQ7kNvwG6xDYN&_nc_oc=AdkPRrBCat-QRpfr6nasbu5OScKB4nZuYZkIh5XAQcYkq8y8mc_JtY3KXCcoGdJU2Co&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=oErEaNP_B2iVLjV2NtPQcQ&oh=00_AfoGTIWvNDmTU3SfzZ2bpTBQxyW2IluJdkghxpZsqrD6Ug&oe=6968DF6D" alt="Image 10" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/484092136_1880787502740512_2116153712268560820_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGIIN6SmJi0q8tUiI_imz6xdeXdClSvLa915d0KVK8trxsPCW-XVY1b_4pEV131WYA1aHqjonF2AE1Kzf93s6Vr&_nc_ohc=rOQedS-850kQ7kNvwFiGlAQ&_nc_oc=AdnZKOFcrCm8MxBrplcUHHfdURaDcrxtB-kVf-YhovjqoZJB00ZUSa-yLW4iQpKfbSY&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=0MccM9HcUb1ETUGNamsqaA&oh=00_AfqhXqZJCEbga2Yym3gUT08Z2K8bASx0XL11BXAB9vU8xg&oe=6968EAA0" alt="Image 11" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/483486350_1877670076385588_6712668652422725224_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF7qmrqKTfCIpCdTPZQR2dQwniKigXkdQDCeIqKBeR1AHeNCa_g4gvWmcSf8N-D6o2M7dFZ6T-ahqXWwsV7WWuN&_nc_ohc=OEaQ4xJ31YUQ7kNvwFJ5xO3&_nc_oc=AdmD1zdJgFoX48wKLLU3opKWyoyQxuYVhladrKyEdJv-cKAfL6TpKZGWtZe_3ygPXuE&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=2mNIY7GnL2x8EnlrfBWvUg&oh=00_AforSVi2VZanWpPmUvCr3Y8WIuh1FmSv5jsNFUgl7Im72w&oe=6968DDA8" alt="Image 12" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/481980868_1874191313400131_169614808149416708_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGZOeK5378eFVw-ibtQcJ9birJxRkL7E0uKsnFGQvsTS-IBWWTWK3VdjGelR8rrj9GNMYxsuh6Y5zvm-HiHbGhB&_nc_ohc=Mm3Hv5Qd8UMQ7kNvwFXa9fj&_nc_oc=Adml1OxR7eKUyUufO45UjHV3sLCidLN3tePehaIBMsIWb5iO5ulQe9DAwWo_mCULjKA&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=MBRIFXSXa3KnBf93UcKF3A&oh=00_AfrZLm7e4Im_PXgEVSr27agA8m6QcYI0lXrakESle8FsFg&oe=6968E844" alt="Image 13" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/482053352_1873001866852409_4493745019010095783_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeH-ALjg5qyzxGed4fjQHt-v5E4wh7w6ZnDkTjCHvDpmcP_DzdMdXcDq86QR-kGqwxvmsx3w3ImF7mVbTCpqWpAd&_nc_ohc=E-IJucybLvIQ7kNvwGIqnoR&_nc_oc=AdkGWeBmTvGbQLLH6Sf6S9zMrrKQqCjww2WIL5PS5eKy_LTWh30-Exvl6UzRrUKctf0&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=VvdYHjdDVwTxm0paWPRf4Q&oh=00_AfpLWwmcbALL9QVFoZOt0_ntmM7cdrFeWmwtKykWZpMiNQ&oe=6968D30A" alt="Image 14" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/481456668_1871351183684144_2707572648761132943_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeEKxTxSzLC_V9QslsQA3frdE0cNT6djMt8TRw1Pp2My36xhegirx_RJp2rhC3qnPHItgEQ8c2uakoi9uJ40fcjJ&_nc_ohc=2ugb8-aOrYsQ7kNvwGdVPlB&_nc_oc=AdmkITG0b1IDcDjO6wUu2GwWx4cCGsDqWmVpyqB78vd76l6TlqUsjy19t6ji9zpjbGg&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=25Eypmk5tpFTIubfGJ0sbQ&oh=00_AfrdoEmoHlT_7JKIbWkGBrhRYFMrH47D9W9iSnX6DVHd5g&oe=6968D9DA" alt="Image 15" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480785501_1867291937423402_7376925584585961732_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFAblsJOTnJFAzwUXlh3DZKU4rADtxHK_dTisAO3Ecr945ndGTol-_CWusqs14Q_Fdane2BEDXw9B-5X7mTeW8M&_nc_ohc=WTfuAmVstqIQ7kNvwH7sPCo&_nc_oc=AdkbZAUjcLJZ37YRjQwfTYGKM0Hfq6SNc6D02ZM_Hjcp4XlTzahWH5WDywTlY-uf88M&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=vuIzEFWLovJvxmn_e_pX4g&oh=00_AfoijmShpuccOhZTDDnhMj4CyOR7EEU6TUyj9UsHJM3jRQ&oe=6968E984" alt="Image 16" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480884640_1864857474333515_6075066796544522614_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=86c6b0&_nc_eui2=AeF-ONYykqLOvsgmFO9OqbyWm37EzC1QRh-bfsTMLVBGH3epNPN_wrsBN0zPTQfKlSlP4W_Pd-cIGwnBvHxfmsqL&_nc_ohc=6hwRbuRnN-0Q7kNvwEQiIVF&_nc_oc=Admb-fJRNYvAFxZv2b2Qdo3or1JCHI-GT8WhTyFhg-UX-MvgXlsN8pNgH5SIyYqFQuo&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=2XE6dLoPJC3aBUQnN-gNFw&oh=00_Afqss_9gfyaKWiyhTA2V27WknEwqJ6Ov9lj_M5L31bubaA&oe=6968E19B" alt="Image 17" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/481186131_1865474374271825_8308973169365610823_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHfaI5rUP9AndJjrwt5xpwgB7FSRfPydW4HsVJF8_J1blzsutbAFxC-vWG9bbPxYCvdpG9tiBGVeRLhqKYpSnKo&_nc_ohc=8c7zj1-jvxoQ7kNvwEUqCP_&_nc_oc=AdngaPZMcdmu-JToMEqMdteAWAQVz7RBprSz-2G2dTm6CZJDzX2q27XHu6CG-BIuOhA&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=JhjNQyzyy8VGYN8AtSkbog&oh=00_AfpQZ2wqzOER-it2igBKlLrXnwHzQ7kQaq8hgeCDtJMWPQ&oe=6968D8D1" alt="Image 18" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480971484_1865473110938618_9059814285554619135_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFPokrCZz3XWw8VFMfpSRdY8y1n4bTRcfPzLWfhtNFx88w6qf4SBeEVFaEAG6OTaJc5BK1cYTlE6vLWAo6DiKhd&_nc_ohc=7Yjg5I_s1hwQ7kNvwHUeoiE&_nc_oc=AdloCf58_CtYMd3psPnQ0NkVP-NaVuuchZBrxDZW_ZBvl3bmvuWyEpeaXBp44nL96fY&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=QTXHrxIYClQp1h9cME-2dw&oh=00_AfrfCD6hJwgsjDEbUJdrwhONCPmdjRh9DCjAsYUUjx-5Pw&oe=6968E287" alt="Image 19" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480551278_1861327548019841_7597502394474035443_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=86c6b0&_nc_eui2=AeFqq-KVE-KqfLyKFqMyweIP8k3vPVQepYryTe89VB6liitkqNhWixTre1KX3YPZu82WmxIHIeqLkA6ci30GrN_8&_nc_ohc=dQRABioMCAUQ7kNvwFZlQNg&_nc_oc=AdmBk-hafGcSJC9q7D2rp5W7ma01lDLUZCaKKz9jkLj_ED6Ga52Y49owahgMnkFzqCY&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=IqzGcrtRt639dYe2_jT9Eg&oh=00_AfpNDjH-0qyYHprh7m8mtg752xOWi8Rkf59axE37vkDH6Q&oe=6968FAD6" alt="Image 20" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/480008470_1859352368217359_3831566046569778777_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF1eppfJ1JbZrlw7wh0Lt_CFj3ViFeiY1cWPdWIV6JjV603RtPgSu__u3syZheVd-1qpBwG9kNWPmlg9yV99ImB&_nc_ohc=rRwiY1CZq_EQ7kNvwE6hWAz&_nc_oc=Adn-G6YMD1I7DyjpJYYndv3IBEzpLel3h3UFPuU0iUjYAMNbxqbCcQl6ND2n_as3PV0&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=5zg_rDAg2NXutiM83n01AA&oh=00_AfoF-NNpsLvbsVXmPhW4NBVltaJNVnvytbDipA6niCcbHQ&oe=6968E713" alt="Image 21" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480479101_1858804634938799_3634631728842305895_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeEqcaBZcOhWq8bAGXouUKbJLmZ6VVb6m8QuZnpVVvqbxHscPLufu_xLGTM7HvwhyEAtgX3sK60pdo6xCVt1XWVn&_nc_ohc=7-57IcimyacQ7kNvwFR8gM5&_nc_oc=AdnprLRrXhu5U1Szu0BJ53SzOjICEq3cleuFVOL3y6jyubYRxPHvGbH4pYgpWASVdYc&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=XZ_FpG8j7ll19tSF_cMjpg&oh=00_Afp0uKyMVr6oSVpmFqFXivhoPiYxRD_dAjKo8HuNNF-phg&oe=6968C585" alt="Image 22" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/479185205_1858786758273920_4652817930961513435_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHfmcKEccq442kPFJb-geIi6vpIB_J2aWXq-kgH8nZpZbPJfCeNYkno2t4Lzwrkbvonts8giXc-GfTxAiHsYerO&_nc_ohc=Nax4EQWMGD0Q7kNvwHeJ02U&_nc_oc=Adk5hXvfye5YwTbM6lZ-m489GNaXk77ABpverNhbJEVPH2sfpMd3UlKKLghxwc79wGk&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=Jhb8Kma43mccK_rQTzbpsg&oh=00_Afr8gZjm_q9319D1so8FJg6CWz3_TBWy7T--lWhbJtWyWg&oe=6968E771" alt="Image 23" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/480251048_1858786504940612_8403045232890929121_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFYkC9Oulju6hWQCbJqW1VbhVWjcdXxJPeFVaNx1fEk93Ov9LxjHtKfqglCz5xR2buuOog73BZgcimGSqnucyU2&_nc_ohc=n1hCzKO056kQ7kNvwEYoZ88&_nc_oc=AdkJeAgXu5t37luKWIhwZ1GFw91iidgJyBo_ulW8naYz49_2mUSz1KGAgB8BBeGyBqE&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=82QeRbIWttKUkxzVUOtQYQ&oh=00_AfqXwooiDo2lDHzikd3Lq2uCIUYdLpfS533OeO_44LaV-w&oe=6968E63C" alt="Image 24" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480197632_1858786484940614_3699052733872993827_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGeW976fcqrTOsW9WKaQDeCZJ7EuKLOaThknsS4os5pOD_VlqI3LQS8CigvVuGj0-z-aBG51ha_PS0YbOsYytuJ&_nc_ohc=4dbvWC6ImrYQ7kNvwENLZUo&_nc_oc=AdlzGQphMiuQ0V0nqe1fxAUJvubuaghJvJufpqKCk6Nttb4DCkGi_3Fqf7zF-BRgJg0&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=fQ3uZVOcKCkjMb2S5QaY7w&oh=00_Afq-YeFfJ6tP1ruNebXw6IWnIxNuOtW4S2gMihKm0xnRAQ&oe=6968D263" alt="Image 25" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/480299134_1858786744940588_4851231121648743647_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGYieQjhhTrALK2tJhatIO0nkuKJmwtTfueS4ombC1N-9Pw78ZqCCq9T3TAMEXI2VEukdT-baUrH5_L7wXXxrHt&_nc_ohc=15MgRNyDnicQ7kNvwGmCwBo&_nc_oc=Adk6qSGAAQB7tOSuX0Xf5GM8iZsBvXzup85sluPKuzBBbC9S4xIXLIWrHtcw9xs6v-Q&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=RIEH5ixHR7sly8D5ZSE_Gg&oh=00_Afo1UckoD-aPO5D6fLzmyUYJ0zvkW_cgtrFEpGNyK9lYxw&oe=6968DFE3" alt="Image 26" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/480105723_1858786748273921_8987966779330134711_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFluQaNeAMCcEn_bqAo_nYESWlSV9XReKhJaVJX1dF4qPenJenG5RUJJsmWfyFYKYC3abG_nYdtjaN_zijy4zWx&_nc_ohc=aHZ_k7pG2AAQ7kNvwF1xeIb&_nc_oc=AdnlGqFY4a1GEAOYeOR-S_dJRyayKVqKwH_kjkI7Q6xZeG5q0zpqF2y_EfLf1yX-u5Y&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=CDld3mANxiH1HOidPJQTxw&oh=00_AfoI8ALUcCYtOwYZzpTA-Tg8KHu27WLT4Gx_mVUFNgEyow&oe=6968F6CF" alt="Image 27" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480132323_1858786488273947_1916010880160530781_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFVaQIq7W83Xl-X-Xiyw_bgz0o6cAMvkcDPSjpwAy-RwLnGmqgkCwW77QoirupWNLiMrtPF49-478QFJl4KVAIu&_nc_ohc=3TWm_pWUENYQ7kNvwFBfLoj&_nc_oc=AdleqpHsLt-ptwBSIpio5yUso6l2juC88X9s9riKZ32DRxfTU8hw_Zgio9pttEgSg8w&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=I4_bjIBZARNnJAq7dFWY-Q&oh=00_AfrMsIvxHru6tnXQwoDfx8FNxqyAJlRMatfiWmTn0ToHSQ&oe=6968FB77" alt="Image 28" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480165606_1858786604940602_2720961262828882609_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHbU8x0tW6oK5XgEBH_QNX6W9Yb2QJA8-Fb1hvZAkDz4XQzwcIvywBxA_H6SH4GGBTpvESj5epZxdBCpZSEp3qD&_nc_ohc=MBOsw4MFuTsQ7kNvwFx_EcA&_nc_oc=AdnLsPYpbM_rW1ujiF-bbLKayLcr0A89hkIfnmh7rJfswr6yoLD4OHFaBs9elppSFtM&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=1OpmitVIgsxng3J7li3xPQ&oh=00_AfoknB7eWpDs7y582P2FO8vvEhmUGX6BWqtoqVhINdvaHA&oe=6968F952" alt="Image 29" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/480252785_1858715661614363_2553314460667288949_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGERpq5m52-MBxwfgZDVctOMxhVq41UbIUzGFWrjVRshYftVEzzrK38OCOqmn3NFO7h9tYs93bv271Svf0e-obR&_nc_ohc=8bywl1xWLAMQ7kNvwHK_PWL&_nc_oc=AdnYpzDvC4Ux4SlJ5T_yit2ARGWBMaIcSDWhvKRgpSPLxa7M41tIvYSqk8hmjv11bTc&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=OuETfBzmIx8NBW5ONr_auw&oh=00_AfoV03sop0KgZU-1--dDsdChRgBYsbZGtXoaeRs_M0br9A&oe=6968D44F" alt="Image 30" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480158392_1858712814947981_3573532612577695937_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHZzjl1Fk73clc_Vl5F7sOF552hPuvgvBfnnaE-6-C8F2NEkB08487ft_oEQlRu9HP94H_vXorXfrZ4CXR93ehj&_nc_ohc=JNozBe2HOwsQ7kNvwH6526z&_nc_oc=Adnal1IKkzYRG4MSuwNuEgMI9YdTcDIvJCMobzQZDI3EZdPg86D0RKeezsqXjEYeNY0&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=YjQHyKKh-eVUafBVQKiQNg&oh=00_AfrL3WeBa4P27jsoQ1Ap_Ipn5Y0xSShI3w52lAiHvBRI8A&oe=6968CB45" alt="Image 31" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480076168_1858712904947972_7369652714320830938_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGxS2oRUlwEv7eOiouZ00DK5MJ67eTFa5Lkwnrt5MVrkrG4Z62xfjfr8biwu4M_tld7KP_AJK2Cl8oRcqydOX41&_nc_ohc=entkuos7n5kQ7kNvwEbQtrx&_nc_oc=AdnC7LeaT8ojwSO08YULc_cu3Qprq1z5HL0Y2gHBBlbHhLPZ97ZwUKkkvn8KXgHtOxY&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=I4NCYWyGUC6sughG6fCzmQ&oh=00_AfphmeXKNmM4UuAniBQJbEnXuYZiKJ2q2MOA_6Ipwr4dIg&oe=6968FBD3" alt="Image 32" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480308131_1858712854947977_2598815832455399086_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHjpeg_ZyGw780bdN4lq4GGORoQ461rTw05GhDjrWtPDTUnJc90kKcIvgZUUYZcOLFbijbANBKoPzhGiF4_bkoc&_nc_ohc=hcoV55Wmwz8Q7kNvwEGvSD8&_nc_oc=AdnLYm2gkTxKkFxSnF6zYsTb4qEmBYRozoTHGmoBCBNs9c3yKsRsFx9T9CzbngY9RZw&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=yHF1oc-xT0YXjDiqeicyQg&oh=00_AfpW7-iYA_QAXsnLsbbBT3GpPU80OHsDOsFSIk1XjhProA&oe=6968E775" alt="Image 33" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/480401319_1858712628281333_3499396127630200352_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFeLfpcf10RY4oNp2cYi69Vd81Oz81JjNd3zU7PzUmM19b9mMbrNz19jTP3wX7qIMZzqvy-Rf10WjwCvYlIjXjp&_nc_ohc=zKa10sRoc5kQ7kNvwEtKFUY&_nc_oc=AdmAtHXbrIe0hzMQJ-rRK66NHjhUujfpnJcaFunONFtfFqnbknk3J3LdXe2SblaUCCA&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=WRAh5dECYo7JzMVwk6Iq7Q&oh=00_AfrUJIi1Tz6FuxRRN15s2clgXgDr7qlNLJYWDxyQKU3nqA&oe=6968CA90" alt="Image 34" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/480141444_1858712681614661_7907996816056470163_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFvlD3IPqHIMwEqlJBuTkQ9iXFudK8S0JGJcW50rxLQkUEqb4my3KJmGMIq3x3EiotYHegZyv6AUAq0j5RWlGoc&_nc_ohc=AZ2dXXGU2L8Q7kNvwHLvdfj&_nc_oc=AdmMFlSAJaRl4n6lHlqydB2T6LVUEZM8zVq5vM6hcfdSpTJvUh98hoS-71aHq4n-m98&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=FAbyM0qvvQB4368wUH9qOQ&oh=00_AfqG1mjdWHZtGPLB3zlYmvAyBMsi2r8kTtcqbfjWAftU2g&oe=6968F63B" alt="Image 35" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/477769086_1858082255011037_7890959871073108863_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeF7HJYJnqkmJbg2FmgBwIYovDa0D-zGIDW8NrQP7MYgNaTV7fb4RJ6k8mccUhWDMDR54M2HQTGSat6FEdoFjauW&_nc_ohc=n7ntL04IFbYQ7kNvwFdfoFw&_nc_oc=AdlgKMuoR96v3NiEoliijWa9iA_BIvAMGNSq0qWJG_6fGhhN0sQWlnzBgrQ3g2oT3aU&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=m3TForOADPQSK9qtzFrn5A&oh=00_Afrf0ExR5Cy04V_CZ4MwsDKvD9wNceIdaNIIk2MwAbG48A&oe=6968FB3D" alt="Image 36" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/476163798_1851696898982906_7525746440796948346_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFa4etF3RX-yHm2MQBd_HGl1y62ai1zjSDXLrZqLXONIAhT76Y5PcWO8B5axQKhM2BAkie_-e7xPT_iMZXD5h-M&_nc_ohc=dIG8u2pTeYEQ7kNvwFUfMYq&_nc_oc=Adl5O_a_59eVsUMQwYvExxLaU27u2htSJ87qDzWqeq_xe7goWc3SKtbiSDcmeKjRLBE&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=evYMK9tcUBo6H_v9NrxW-w&oh=00_AfqC7vhlKwmy9YPuGzJ9e0MvJgFHvYWSQz5qV_ICvDeqQA&oe=6968D685" alt="Image 37" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/476037794_1851696908982905_585569097698831735_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHzTNAcm_LPpxcxfL45R7tcZCfrwWeoVQFkJ-vBZ6hVAWZ11Y_i7cBuNoLDN0wBkpoCq4m6_afna4qtTTWkje9s&_nc_ohc=YZF7d3OfA8gQ7kNvwHGHmk7&_nc_oc=AdnB56JmOoF71njghOGvfLpSJEV5kyDEdY7iTLs1NPHSeGz9Jqtysg-GVVMBvTx4I84&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=0E2imbZL0koA1VDQl-CW_w&oh=00_AfpFU0gdEnwPEAlZweAYdmxg2jQmBs_1on4jRNEj-UKQlg&oe=6968DF6A" alt="Image 38" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/472850946_1832063500946246_458395533841404166_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeEh38LiALGIrviSoc-Eflafnf0kJPqTt1Wd_SQk-pO3Vf4g4zu3IdUjDBdU3AYE2yeBTlO-H-kSl9Un7ycbp4iX&_nc_ohc=Pcp2Jo9c_BQQ7kNvwEMit36&_nc_oc=AdnjSe1NO09PTrlIw7R8aSXQ1kKPFmSOJkg-4TVBkSnnvmbCKKpt9HRVqusP_d3peco&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=XqgQ2ANnM3b5uuZxJrjw5A&oh=00_Afom_oC6G_MeHD9lnu5VS_cvEPvx7UbC_zKwWjukP78fog&oe=6968C72D" alt="Image 39" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/471311767_1825075771645019_5131339142025766674_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHzpN4J5vhNkHJVigOE494cjvr0vTpT98qO-vS9OlP3ymQjE5ZV5cZWc5OV8EIUBRvon-wmcZSZpqGPslZERsBB&_nc_ohc=myTRIydysowQ7kNvwFWMXmU&_nc_oc=AdmkuvZczVRiIHRlFEyGnU44oE6saBaDJhwUBKTzdf5DxdyfkRRR9jKTdcGg9gWYENc&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=11H8tW25TBxZBwXknIHvCg&oh=00_AfrWfIJkLQ7B4HHpFYHIqyaItTi0QXMOg12zdyTHD91aRg&oe=6968C83E" alt="Image 40" loading="lazy"></div>
+    </section>
+
+    <footer>
+        © 2026 <strong>GARGI MONDAL</strong> • JTEC<br>
+        Made With <span> Sudipto</span>
+    </footer>
+
+    <!-- Particles.js CDN for background effect -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": ["#ff5e57", "#feb47b", "#ffd700"] },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.6, "random": true },
+                "size": { "value": 4, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#feb47b", "opacity": 0.4, "width": 1 },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": true,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": { "distance": 200, "line_linked": { "opacity": 0.7 } },
+                    "push": { "particles_nb": 6 }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // Scroll reveal for gallery items with enhanced stagger
+        const items = document.querySelectorAll('.gallery-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, idx) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, idx * 150);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        items.forEach(item => observer.observe(item));
+    </script>
+</body>
+</html>
